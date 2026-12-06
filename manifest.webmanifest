@@ -1,0 +1,19 @@
+{
+  "name": "For Dharshu",
+  "short_name": "For Dharshu",
+  "description": "A romantic interactive experience made for Dharshu.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#190D1B",
+  "theme_color": "#A51F62",
+  "icons": [
+    {
+      "src": "heart.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
