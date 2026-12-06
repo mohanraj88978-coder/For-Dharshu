@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>For Dharshu</title>
-  <link rel="icon" type="svg+xml" href="heart.svg" />
+  <meta name="theme-color" content="#A51F62" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="For Dharshu" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="heart.svg" />
+  <link rel="icon" type="image/svg+xml" href="heart.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -29,6 +36,16 @@
       <span>Restart</span>
     </button>
   </header>
+
+  <!-- Subtle Fullscreen Re-enter Button (shown only if fullscreen is exited) -->
+  <button id="fullscreen-btn" class="fullscreen-fab hidden" type="button" title="Enter Fullscreen" aria-label="Enter Fullscreen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 3 21 3 21 9"/>
+      <polyline points="9 21 3 21 3 15"/>
+      <line x1="21" y1="3" x2="14" y2="10"/>
+      <line x1="3" y1="21" x2="10" y2="14"/>
+    </svg>
+  </button>
 
   <main id="app" class="app-viewport">
     <!-- ==================== SCREEN 1: FOUR-DIGIT PIN LOCK ==================== -->
