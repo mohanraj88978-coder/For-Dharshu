@@ -869,9 +869,82 @@
   restartBtn.addEventListener("click", restartExperience);
   finishRestartBtn.addEventListener("click", restartExperience);
 
+  // ==================== FULLSCREEN & PWA ====================
+  function isStandaloneMode() {
+    return (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function isFullscreenActive() {
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+
+  function enterFullscreen() {
+    if (isFullscreenActive() || isStandaloneMode()) return;
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (typeof req === "function") {
+      try {
+        const res = req.call(el);
+        if (res && typeof res.catch === "function") {
+          res.catch(() => {});
+        }
+      } catch (_) {
+        // Ignore browser restriction errors
+      }
+    }
+  }
+
+  function updateFullscreenButton(hasInteracted) {
+    const fsBtn = document.getElementById("fullscreen-btn");
+    if (!fsBtn) return;
+    const canRequest = Boolean(
+      document.documentElement.requestFullscreen ||
+      document.documentElement.webkitRequestFullscreen
+    );
+    if (!canRequest || isStandaloneMode() || isFullscreenActive() || !hasInteracted) {
+      fsBtn.classList.add("hidden");
+    } else {
+      fsBtn.classList.remove("hidden");
+    }
+  }
+
+  function initFullscreenAndPWA() {
+    let hasInteracted = false;
+    const fsBtn = document.getElementById("fullscreen-btn");
+
+    const onFirstInteraction = () => {
+      if (hasInteracted) return;
+      hasInteracted = true;
+      enterFullscreen();
+      updateFullscreenButton(hasInteracted);
+    };
+
+    document.addEventListener("pointerdown", onFirstInteraction, { once: true, passive: true });
+    document.addEventListener("keydown", onFirstInteraction, { once: true });
+
+    const onFsChange = () => updateFullscreenButton(hasInteracted);
+    document.addEventListener("fullscreenchange", onFsChange);
+    document.addEventListener("webkitfullscreenchange", onFsChange);
+
+    if (fsBtn) {
+      fsBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        enterFullscreen();
+      });
+    }
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  }
+
   // ==================== BOOTSTRAP ====================
   loadSettings();
   initBackgroundEffects();
+  initFullscreenAndPWA();
   initPinScreen();
   initBalloonsScreen();
   initLightbox();
