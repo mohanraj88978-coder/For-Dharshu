@@ -290,6 +290,7 @@
     if (state.enteredPin === DATA.pin.correctPin) {
       state.pinLocked = true;
       pinError.textContent = "";
+      enterFullscreen();
       lockIconWrap.classList.add("unlocked");
       setTimeout(() => {
         showScreen("screen-balloons");
@@ -870,19 +871,13 @@
   finishRestartBtn.addEventListener("click", restartExperience);
 
   // ==================== FULLSCREEN & PWA ====================
-  function isStandaloneMode() {
-    return (
-      window.matchMedia("(display-mode: standalone)").matches ||
-      window.navigator.standalone === true
-    );
-  }
-
-  function isFullscreenActive() {
-    return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-  }
-
   function enterFullscreen() {
-    if (isFullscreenActive() || isStandaloneMode()) return;
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    if (isStandalone || isFs) return;
+
     const el = document.documentElement;
     const req = el.requestFullscreen || el.webkitRequestFullscreen;
     if (typeof req === "function") {
@@ -892,50 +887,12 @@
           res.catch(() => {});
         }
       } catch (_) {
-        // Ignore browser restriction errors
+        // Ignore fullscreen permission / availability errors
       }
     }
   }
 
-  function updateFullscreenButton(hasInteracted) {
-    const fsBtn = document.getElementById("fullscreen-btn");
-    if (!fsBtn) return;
-    const canRequest = Boolean(
-      document.documentElement.requestFullscreen ||
-      document.documentElement.webkitRequestFullscreen
-    );
-    if (!canRequest || isStandaloneMode() || isFullscreenActive() || !hasInteracted) {
-      fsBtn.classList.add("hidden");
-    } else {
-      fsBtn.classList.remove("hidden");
-    }
-  }
-
-  function initFullscreenAndPWA() {
-    let hasInteracted = false;
-    const fsBtn = document.getElementById("fullscreen-btn");
-
-    const onFirstInteraction = () => {
-      if (hasInteracted) return;
-      hasInteracted = true;
-      enterFullscreen();
-      updateFullscreenButton(hasInteracted);
-    };
-
-    document.addEventListener("pointerdown", onFirstInteraction, { once: true, passive: true });
-    document.addEventListener("keydown", onFirstInteraction, { once: true });
-
-    const onFsChange = () => updateFullscreenButton(hasInteracted);
-    document.addEventListener("fullscreenchange", onFsChange);
-    document.addEventListener("webkitfullscreenchange", onFsChange);
-
-    if (fsBtn) {
-      fsBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        enterFullscreen();
-      });
-    }
-
+  function initPWA() {
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
@@ -944,7 +901,7 @@
   // ==================== BOOTSTRAP ====================
   loadSettings();
   initBackgroundEffects();
-  initFullscreenAndPWA();
+  initPWA();
   initPinScreen();
   initBalloonsScreen();
   initLightbox();
