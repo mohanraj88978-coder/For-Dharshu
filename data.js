@@ -97,30 +97,25 @@ window.APP_DATA = {
   letter: {
     prompt: "A letter for eaa kolantha 💖",
     greeting: "Dear Dharshu",
-    paragraphs: [
-      "Maa nee ennoda life la vanthathuku romba thanks naa enno life"
-      "laa naraya patha ealanthuru ka maa eallarum naa avugaloda life"
-      "oru option ah illa oru disturb pa tha pathaga eaa ennoda ex kuda"
-      "naa avungal tha athigama pasum pothulam avunga la solliruka nga"
-      "nee eanaku disturb pa Iruka nu 😔 athu mari naa pala paru life la"
-      "na disturb oru option ah tha irunthurukan maa ana nee mathum tha "
-      "enna oru disturb pagama oru option ah pakama pathukutha maa nee "
-      "sollu vala naa unaku ayaram pathula oruthiyatha irupanu athu unmatha "
-      "maa nee enno da life ippo varaum ithuku apparamum naa pakatha oru "
-      "different person tha maa nee adi kadi onnu sollu vala ivan pasurathu"
-      "eanaku disturb illa nu athu unaku eappidi irukun thariyala maa ana "
-      "antha oru vartha naa ennoda life inna varaum kakatha vartha maa🥹🫂"
-      "Innaki solrama ithu ennoda promise Unnoda life la irunthu enna nee"
-      "ea poga sonnalum naa poga va matha naa eana ennoda life la naa naraya"
-      "person ealanthutha maa ana enna laa intha oru different person ealaga"
-      "mudiyathu maa 🥺 enna vithu ponga matha laa😭🤌🏻 Intha song unagu tha"
-      "porunthum maa"
-           " Kuraikalull ennai viendhu rasikkum idhayam nee
-            nanae verukkum ennai vari anikum jeevan nee "
-      "Intha ellathaum paducu muducuthu nee enna kalu maa nee happy irukiya nu."
-    ],
-    closing: "Naa irukan unnaku 🫂 nee eatha pathium feel pannatha maa pathukalam naa pathukuran ok vaa 🫂",
-    signature: "I Love you 💖",
+    
+paragraphs: [
+    "Maa nee ennoda life la vanthathuku romba thanks. Naa enno life laa naraya patha ealanthuru ka maa. Eallarum naa avugaloda life oru option ah illa oru disturb pa tha pathaga. Eaa ennoda ex kuda naa avungal tha athigama pasum pothulam avunga la solliruka nga nee eanaku disturb pa Iruka nu 😔",
+
+    "Athu mari naa pala paru life la na disturb oru option ah tha irunthurukan maa. Ana nee mathum tha enna oru disturb pagama oru option ah pakama pathukutha maa.",
+
+    "Nee sollu vala naa unaku ayaram pathula oruthiyatha irupanu athu unmatha maa. Nee enno da life ippo varaum ithuku apparamum naa pakatha oru different person tha maa. Adi kadi onnu sollu vala ivan pasurathu eanaku disturb illa nu. Athu unaku eappidi irukun thariyala maa ana antha oru vartha naa ennoda life inna varaum kakatha vartha maa 🥹🫂",
+
+    "Innaki solrama ithu ennoda promise. Unnoda life la irunthu enna nee ea poga sonnalum naa poga va matha. Naa eana ennoda life la naa naraya person ealanthutha maa ana enna laa intha oru different person ealaga mudiyathu maa 🥺 enna vithu ponga matha laa 😭🤌🏻. Intha song unagu tha porunthum maa",
+
+    "\"Kuraikalull ennai viendhu rasikkum idhayam nee\nnanae verukkum ennai vari anikum jeevan nee\"",
+
+    "Intha ellathaum paducu muducuthu nee enna kalu maa nee happy irukiya nu.",
+
+    "Naa irukan unnaku 🫂 nee eatha pathium feel pannatha maa pathukalam naa pathukuran ok vaa 🫂",
+],
+    
+    closing: "I Love you 💖",
+    signature:"I always for you",
     typingSpeedMs: 28
   },
 
